@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>LaFaTa GROUP SARL</title>
+
+<!-- ICONES -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<!-- GOOGLE FONT -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Poppins', sans-serif;
+    background:#f5f7fb;
+    color:#222;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    position:fixed;
+    top:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(221, 39, 39, 0.95);
+    backdrop-filter:blur(10px);
+    padding:15px 7%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 4px 15px rgba(0,0,0,0.2);
+    animation:slideDown 0.5s ease;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:white;
+    font-size:22px;
+    font-weight:700;
+    animation:fadeIn 0.8s ease;
+}
+
+.logo img{
+    width:60px;
+    height:60px;
+    border-radius:12px;
+    object-fit:cover;
+    background:white;
+    transition:0.3s;
+}
+
+.logo img:hover{
+    transform:scale(1.05) rotate(5deg);
+}
+
+.nav-container{
+    display:flex;
+    align-items:center;
+    gap:40px;
+}
+
+nav ul{
+    display:flex;
+    gap:35px;
+    list-style:none;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    transition:0.3s;
+    position:relative;
+    animation:fadeIn 1s ease backwards;
+}
+
+nav ul li:nth-child(1) a { animation-delay:0.1s; }
+nav ul li:nth-child(2) a { animation-delay:0.2s; }
+nav ul li:nth-child(3) a { animation-delay:0.3s; }
+nav ul li:nth-child(4) a { animation-delay:0.4s; }
+nav ul li:nth-child(5) a { animation-delay:0.5s; }
+
+nav ul li a::after{
+    content:'';
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#810e0e;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav ul li a:hover::after{
+    width:100%;
+}
+
+nav ul li a:hover{
+    color:#c82121;
+    transform:translateY(-2px);
+}
+
+.cart-icon{
+    position:relative;
+    cursor:pointer;
+    font-size:24px;
+    color:white;
+    transition:0.3s;
+}
+
+.cart-icon:hover{
+    color:#c82121;
+    transform:scale(1.1);
+}
+
+.cart-count{
+    position:absolute;
+    top:-8px;
+    right:-8px;
+    background:#ffd700;
+    color:#333;
+    width:24px;
+    height:24px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:12px;
+    font-weight:700;
+    animation:popIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    height:100vh;
+    background:
+    linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+    url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?q=80&w=1400&auto=format&fit=crop");
+    background-size:cover;
+    background-position:center;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:20px;
+    color:white;
+    margin-top:80px;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:'';
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:radial-gradient(circle at 20% 50%, rgba(255,28,28,0.1) 0%, transparent 50%);
+    animation:float 6s ease-in-out infinite;
+}
+
+.hero-content{
+    animation:fadeInUp 1s ease 0.2s backwards;
+    position:relative;
+    z-index:2;
+}
+
+.hero-content h1{
+    font-size:65px;
+    margin-bottom:20px;
+    font-weight:700;
+    background:linear-gradient(135deg, #fff 0%, #ffd700 100%);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    text-shadow:2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-content p{
+    font-size:24px;
+    margin-bottom:40px;
+    line-height:1.6;
+    animation:fadeInUp 1s ease 0.4s backwards;
+    letter-spacing:1px;
+}
+
+.btn{
+    display:inline-block;
+    padding:16px 40px;
+    background:linear-gradient(45deg,#ff3a1c,#f41b1b);
+    color:white;
+    text-decoration:none;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:600;
+    transition:0.4s;
+    box-shadow:0 8px 25px rgba(0,0,0,0.3);
+    border:none;
+    cursor:pointer;
+    animation:fadeInUp 1s ease 0.6s backwards;
+    position:relative;
+    overflow:hidden;
+}
+
+.btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(45deg,#e71f1f,#dd1717);
+    transition:0.4s;
+    z-index:-1;
+}
+
+.btn:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 30px rgba(255,28,28,0.4);
+}
+
+.btn:hover::before{
+    left:0;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:90%;
+    max-width:1300px;
+    margin:auto;
+    padding:100px 0;
+}
+
+section{
+    margin-bottom:100px;
+    animation:fadeInUp 1s ease;
+}
+
+.section-title{
+    text-align:center;
+    font-size:45px;
+    margin-bottom:60px;
+    color:#740606;
+    position:relative;
+    animation:bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.section-title::after{
+    content:'';
+    width:120px;
+    height:5px;
+    background:#ff3e1c;
+    position:absolute;
+    bottom:-15px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:10px;
+    animation:scaleWidth 0.8s ease 0.3s backwards;
+}
+
+/* ================= SERVICES ================= */
+
+.services-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.service-card{
+    background:white;
+    padding:40px 30px;
+    border-radius:20px;
+    text-align:center;
+    transition:0.4s;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    animation:fadeInUp 0.8s ease backwards;
+    position:relative;
+    overflow:hidden;
+}
+
+.service-card:nth-child(1) { animation-delay:0.1s; }
+.service-card:nth-child(2) { animation-delay:0.2s; }
+.service-card:nth-child(3) { animation-delay:0.3s; }
+
+.service-card::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,28,28,0.1), transparent);
+    transition:0.8s;
+}
+
+.service-card:hover::before{
+    left:100%;
+}
+
+.service-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+}
+
+.service-card i{
+    font-size:50px;
+    color:#ff1c1c;
+    margin-bottom:20px;
+    transition:0.3s;
+    animation:float 3s ease-in-out infinite;
+}
+
+.service-card:hover i{
+    transform:scale(1.2);
+    animation:bounce 0.6s;
+}
+
+.service-card h3{
+    margin-bottom:15px;
+    font-size:25px;
+    transition:0.3s;
+}
+
+.service-card:hover h3{
+    color:#ff1c1c;
+}
+
+/* ================= PRODUITS ================= */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+    gap:35px;
+}
+
+.product-card{
+    background:white;
+    border-radius:25px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+    position:relative;
+    animation:fadeInUp 0.8s ease backwards;
+}
+
+.product-card:nth-child(1) { animation-delay:0.1s; }
+.product-card:nth-child(2) { animation-delay:0.2s; }
+.product-card:nth-child(3) { animation-delay:0.3s; }
+
+.product-card:hover{
+    transform:translateY(-15px);
+    box-shadow:0 20px 40px rgba(255,28,28,0.2);
+}
+
+.product-card img{
+    width:100%;
+    height:260px;
+    object-fit:cover;
+    transition:0.5s;
+}
+
+.product-card:hover img{
+    transform:scale(1.1);
+}
+
+.product-info{
+    padding:25px;
+}
+
+.product-info h3{
+    font-size:28px;
+    margin-bottom:10px;
+    animation:fadeIn 0.6s ease;
+}
+
+.product-info p{
+    margin-bottom:20px;
+    color:#555;
+    line-height:1.6;
+    animation:fadeIn 0.8s ease 0.1s backwards;
+}
+
+.product-controls{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:15px;
+    animation:slideInLeft 0.5s ease;
+}
+
+.qty-btn{
+    width:35px;
+    height:35px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    background:white;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+.qty-btn:hover{
+    background:#ff1c1c;
+    color:white;
+    border-color:#ff1c1c;
+    transform:scale(1.1);
+}
+
+.qty-display{
+    flex:1;
+    text-align:center;
+    font-weight:600;
+    color:#333;
+}
+
+.price{
+    font-size:24px;
+    color:#ee0f0f;
+    font-weight:bold;
+    margin-bottom:20px;
+    animation:fadeIn 0.8s ease 0.2s backwards;
+}
+
+.cart-btn{
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    background:linear-gradient(45deg,#ff1c1c,#ee0b0b);
+    color:white;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+    animation:fadeIn 0.8s ease 0.3s backwards;
+}
+
+.cart-btn::after{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+    transition:0.6s;
+}
+
+.cart-btn:hover::after{
+    width:300px;
+    height:300px;
+}
+
+.cart-btn:hover{
+    transform:translateY(-2px);
+    box-shadow:0 8px 20px rgba(255,28,28,0.3);
+}
+
+/* ================= ABOUT ================= */
+
+.about{
+    background:white;
+    padding:60px;
+    border-radius:25px;
+    box-shadow:0 5px 20px rgba(0,0,0,0.08);
+    text-align:center;
+    animation:fadeInUp 1s ease;
+}
+
+.about p{
+    font-size:20px;
+    line-height:1.9;
+    color:#444;
+    animation:fadeIn 0.8s ease 0.2s backwards;
+}
+
+/* ================= CONTACT ================= */
+
+.contact-box{
+    background:linear-gradient(135deg,#630d0d,#ff1c1c);
+    padding:60px;
+    border-radius:25px;
+    color:white;
+    text-align:center;
+    animation:fadeInUp 1s ease;
+    position:relative;
+    overflow:hidden;
+}
+
+.contact-box::before{
+    content:'';
+    position:absolute;
+    top:-50%;
+    right:-50%;
+    width:200%;
+    height:200%;
+    background:radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+    animation:rotate 20s linear infinite;
+}
+
+.contact-box p{
+    font-size:22px;
+    margin:15px 0;
+    position:relative;
+    z-index:2;
+    transition:0.3s;
+}
+
+.contact-box p:hover{
+    transform:translateY(-5px);
+}
+
+/* ================= MODAL PANIER ================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:2000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.5);
+    animation:fadeIn 0.3s ease;
+    backdrop-filter:blur(5px);
+}
+
+.modal.active{
+    display:flex;
+    justify-content:flex-end;
+}
+
+.modal-content{
+    background:white;
+    width:100%;
+    max-width:450px;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+    overflow-y:auto;
+    animation:slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.modal-header{
+    background:linear-gradient(135deg, #ff1c1c, #ee0b0b);
+    color:white;
+    padding:25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:24px;
+    font-weight:700;
+}
+
+.modal-header i{
+    animation:slideInLeft 0.5s ease;
+}
+
+.close-btn{
+    background:none;
+    border:none;
+    color:white;
+    font-size:28px;
+    cursor:pointer;
+    transition:0.3s;
+    animation:slideInRight 0.5s ease;
+}
+
+.close-btn:hover{
+    transform:scale(1.2) rotate(90deg);
+}
+
+.modal-body{
+    flex:1;
+    padding:25px;
+    overflow-y:auto;
+}
+
+.empty-cart{
+    text-align:center;
+    padding:40px 20px;
+    color:#999;
+    animation:fadeIn 0.5s ease;
+}
+
+.empty-cart i{
+    font-size:80px;
+    color:#ddd;
+    margin-bottom:20px;
+    animation:float 3s ease-in-out infinite;
+}
+
+.cart-item{
+    background:#f9f9f9;
+    padding:15px;
+    border-radius:12px;
+    margin-bottom:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-left:4px solid #ff1c1c;
+    animation:slideInLeft 0.4s ease backwards;
+    transition:0.3s;
+}
+
+.cart-item:hover{
+    background:#fff;
+    box-shadow:0 5px 15px rgba(255,28,28,0.15);
+    transform:translateX(5px);
+}
+
+.cart-item-info h4{
+    font-size:16px;
+    margin-bottom:5px;
+}
+
+.cart-item-info p{
+    font-size:14px;
+    color:#888;
+}
+
+.cart-item-qty{
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.qty-input{
+    width:45px;
+    padding:5px;
+    border:1px solid #ddd;
+    border-radius:5px;
+    text-align:center;
+    transition:0.3s;
+}
+
+.qty-input:focus{
+    border-color:#ff1c1c;
+    box-shadow:0 0 8px rgba(255,28,28,0.2);
+}
+
+.remove-btn{
+    background:linear-gradient(45deg, #ff6b6b, #ee0b0b);
+    color:white;
+    border:none;
+    padding:8px 12px;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:12px;
+    transition:0.3s;
+}
+
+.remove-btn:hover{
+    transform:scale(1.1);
+    box-shadow:0 4px 12px rgba(255,28,28,0.3);
+}
+
+.modal-footer{
+    background:#f9f9f9;
+    padding:25px;
+    border-top:1px solid #eee;
+}
+
+.cart-summary{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:10px;
+    font-size:16px;
+    animation:slideInUp 0.4s ease backwards;
+}
+
+.cart-summary:nth-child(1) { animation-delay:0.1s; }
+.cart-summary:nth-child(2) { animation-delay:0.2s; }
+
+.cart-summary strong{
+    color:#ff1c1c;
+}
+
+.cart-total{
+    font-size:24px;
+    font-weight:700;
+    color:#ff1c1c;
+    text-align:right;
+    padding:15px 0;
+    border-top:2px solid #eee;
+    animation:slideInUp 0.4s ease 0.3s backwards;
+}
+
+.checkout-btn{
+    width:100%;
+    padding:16px;
+    background:linear-gradient(45deg,#ff1c1c,#ee0b0b);
+    color:white;
+    border:none;
+    border-radius:12px;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:15px;
+    position:relative;
+    overflow:hidden;
+    animation:slideInUp 0.4s ease 0.4s backwards;
+}
+
+.checkout-btn::before{
+    content:'';
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:100%;
+    height:100%;
+    background:linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition:0.5s;
+}
+
+.checkout-btn:hover::before{
+    left:100%;
+}
+
+.checkout-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(255,28,28,0.3);
+}
+
+.checkout-btn:disabled{
+    background:#ccc;
+    cursor:not-allowed;
+    opacity:0.6;
+}
+
+/* ================= MODAL PAIEMENT ================= */
+
+.payment-modal{
+    display:none;
+    position:fixed;
+    z-index:3000;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    align-items:center;
+    justify-content:center;
+    backdrop-filter:blur(5px);
+}
+
+.payment-modal.active{
+    display:flex;
+}
+
+.payment-form{
+    background:white;
+    padding:40px;
+    border-radius:25px;
+    max-width:600px;
+    width:90%;
+    box-shadow:0 10px 50px rgba(0,0,0,0.3);
+    animation:zoomIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    max-height:90vh;
+    overflow-y:auto;
+}
+
+.payment-form h2{
+    margin-bottom:30px;
+    color:#740606;
+    text-align:center;
+    animation:fadeInDown 0.5s ease;
+}
+
+.payment-form h2 i{
+    margin-right:10px;
+    color:#ff1c1c;
+}
+
+.form-group{
+    margin-bottom:20px;
+    animation:fadeInUp 0.5s ease backwards;
+}
+
+.form-group:nth-child(n+2){
+    animation-delay:calc(0.1s * var(--index));
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:8px;
+    font-weight:600;
+    color:#333;
+}
+
+.form-group input,
+.form-group select{
+    width:100%;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    font-size:14px;
+    font-family:'Poppins', sans-serif;
+    transition:0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus{
+    outline:none;
+    border-color:#ff1c1c;
+    box-shadow:0 0 15px rgba(255, 28, 28, 0.25);
+    transform:translateY(-2px);
+}
+
+.payment-methods{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(100px, 1fr));
+    gap:15px;
+    margin-bottom:25px;
+    animation:fadeInUp 0.5s ease 0.1s backwards;
+}
+
+.payment-method{
+    border:2px solid #ddd;
+    padding:15px;
+    border-radius:12px;
+    text-align:center;
+    cursor:pointer;
+    transition:0.3s;
+    animation:scaleIn 0.4s ease backwards;
+}
+
+.payment-method:nth-child(1) { animation-delay:0.1s; }
+.payment-method:nth-child(2) { animation-delay:0.2s; }
+.payment-method:nth-child(3) { animation-delay:0.3s; }
+.payment-method:nth-child(4) { animation-delay:0.4s; }
+.payment-method:nth-child(5) { animation-delay:0.5s; }
+
+.payment-method:hover{
+    border-color:#ff1c1c;
+    background:#fff5f5;
+    transform:translateY(-5px);
+}
+
+.payment-method.active{
+    border-color:#ff1c1c;
+    background:linear-gradient(135deg, #fff5f5, #ffe8e8);
+    box-shadow:0 5px 20px rgba(255,28,28,0.2);
+}
+
+.payment-method i{
+    font-size:32px;
+    margin-bottom:10px;
+    color:#ff1c1c;
+    transition:0.3s;
+}
+
+.payment-method:hover i{
+    transform:scale(1.2);
+}
+
+.payment-method p{
+    font-size:14px;
+    font-weight:600;
+}
+
+.stripe-fields,
+.paypal-fields,
+.bank-fields,
+.orange-fields,
+.mtn-fields{
+    display:none;
+}
+
+.stripe-fields.active,
+.paypal-fields.active,
+.bank-fields.active,
+.orange-fields.active,
+.mtn-fields.active{
+    display:grid;
+    gap:15px;
+    animation:fadeInDown 0.4s ease;
+}
+
+.stripe-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.order-summary{
+    background:linear-gradient(135deg, #f9f9f9, #f5f5f5);
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    border-left:4px solid #ff1c1c;
+    animation:slideInLeft 0.5s ease;
+}
+
+.order-summary h3{
+    margin-bottom:15px;
+    color:#333;
+}
+
+.summary-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+    font-size:14px;
+    animation:slideInRight 0.4s ease backwards;
+}
+
+.summary-item:nth-child(2) { animation-delay:0.1s; }
+.summary-item:nth-child(3) { animation-delay:0.2s; }
+.summary-item:nth-child(4) { animation-delay:0.3s; }
+
+.summary-item strong{
+    color:#ff1c1c;
+    font-weight:700;
+}
+
+.form-buttons{
+    display:flex;
+    gap:15px;
+    animation:slideInUp 0.5s ease 0.2s backwards;
+}
+
+.form-buttons button{
+    flex:1;
+    padding:14px;
+    border:none;
+    border-radius:12px;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+    position:relative;
+    overflow:hidden;
+}
+
+.pay-btn{
+    background:linear-gradient(45deg,#ff3a1c,#f41b1b);
+    color:white;
+}
+
+.pay-btn::before{
+    content:'';
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+    transition:0.8s;
+}
+
+.pay-btn:hover::before{
+    width:300px;
+    height:300px;
+}
+
+.pay-btn:hover{
+    transform:translateY(-3px);
+    box-shadow:0 10px 25px rgba(255, 28, 28, 0.4);
+}
+
+.cancel-btn{
+    background:#ddd;
+    color:#333;
+}
+
+.cancel-btn:hover{
+    background:#ccc;
+    transform:translateY(-3px);
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#3d0707;
+    color:white;
+    text-align:center;
+    padding:30px;
+    font-size:18px;
+    animation:fadeIn 1s ease;
+}
+
+/* ================= WHATSAPP ================= */
+
+.whatsapp{
+    position:fixed;
+    bottom:25px;
+    right:25px;
+    width:65px;
+    height:65px;
+    background:#25d366;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:35px;
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(0,0,0,0.3);
+    z-index:999;
+    animation:slideInRight 0.5s ease backwards;
+}
+
+.whatsapp:hover{
+    transform:scale(1.15);
+    box-shadow:0 12px 30px rgba(37, 211, 102, 0.4);
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes slideDown{
+    from{
+        transform:translateY(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideInLeft{
+    from{
+        transform:translateX(-100%);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideInRight{
+    from{
+        transform:translateX(100%);
+        opacity:0;
+    }
+    to{
+        transform:translateX(0);
+        opacity:1;
+    }
+}
+
+@keyframes slideInUp{
+    from{
+        transform:translateY(30px);
+        opacity:0;
+    }
+    to{
+        transform:translateY(0);
+        opacity:1;
+    }
+}
+
+@keyframes fadeInUp{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeInDown{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+    }
+    to{
+        opacity:1;
+    }
+}
+
+@keyframes bounce{
+    0%, 100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-15px);
+    }
+}
+
+@keyframes float{
+    0%, 100%{
+        transform:translateY(0);
+    }
+    50%{
+        transform:translateY(-10px);
+    }
+}
+
+@keyframes popIn{
+    0%{
+        transform:scale(0);
+    }
+    70%{
+        transform:scale(1.1);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes scaleWidth{
+    from{
+        width:0;
+    }
+    to{
+        width:120px;
+    }
+}
+
+@keyframes bounceIn{
+    0%{
+        opacity:0;
+        transform:scale(0.3);
+    }
+    50%{
+        opacity:1;
+        transform:scale(1.05);
+    }
+    70%{
+        transform:scale(0.9);
+    }
+    100%{
+        transform:scale(1);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes scaleIn{
+    from{
+        opacity:0;
+        transform:scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes rotate{
+    from{
+        transform:rotate(0deg);
+    }
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:950px){
+
+    header{
+        flex-wrap:wrap;
+        gap:15px;
+    }
+
+    .nav-container{
+        gap:15px;
+        flex:1;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:15px;
+        flex:1;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .section-title{
+        font-size:35px;
+    }
+
+    .about,
+    .contact-box{
+        padding:35px;
+    }
+
+    .modal-content{
+        max-width:100%;
+    }
+
+    .payment-methods{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .payment-form{
+        max-width:90%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        <img src="WhatsApp Image 2026-01-21 at 22.16.41.jpeg" alt="Logo LaFaTa">
+        <span>LaFaTa GROUP SARL</span>
+    </div>
+
+    <div class="nav-container">
+
+        <nav>
+            <ul>
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#produits">Produits</a></li>
+                <li><a href="#apropos">À propos</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="cart-icon" id="cartIcon">
+            <i class="fa-solid fa-shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </div>
+
+    </div>
+
+</header>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="accueil">
+
+    <div class="hero-content">
+
+        <h1>Lubrifiants Premium CAM2</h1>
+
+        <p>
+            Performance • Protection • Qualité Professionnelle
+        </p>
+
+        <a href="#produits" class="btn">
+            Découvrir nos produits
+        </a>
+
+    </div>
+
+</section>
+
+<!-- ================= CONTENU ================= -->
+
+<div class="container">
+
+    <!-- SERVICES -->
+
+    <section id="services">
+
+        <h2 class="section-title">Nos Services</h2>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <i class="fa-solid fa-oil-can"></i>
+                <h3>Distribution</h3>
+                <p>Distribution officielle de lubrifiants premium CAM2.</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-store"></i>
+                <h3>Vente</h3>
+                <p>Vente en gros et détail pour particuliers et entreprises.</p>
+            </div>
+
+            <div class="service-card">
+                <i class="fa-solid fa-gears"></i>
+                <h3>Conseil Technique</h3>
+                <p>Accompagnement professionnel pour vos moteurs et équipements.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PRODUITS -->
+
+    <section id="produits">
+
+        <h2 class="section-title">Nos Produits</h2>
+
+        <div class="product-grid">
+
+            <div class="product-card">
+
+                <img src="HUIL2.jpg.webp" alt="Huile Synthétique">
+
+                <div class="product-info">
+
+                    <h3>Huile Synthétique</h3>
+
+                    <p>
+                        Lubrifiant haute performance pour une meilleure protection moteur.
+                    </p>
+
+                    <div class="price">25 000 FCFA</div>
+
+                    <div class="product-controls">
+                        <button class="qty-btn minus-btn" data-product="0">−</button>
+                        <div class="qty-display" id="qty-0">1</div>
+                        <button class="qty-btn plus-btn" data-product="0">+</button>
+                    </div>
+
+                    <button class="cart-btn" data-product="0" data-name="Huile Synthétique" data-price="25000">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Ajouter au panier
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="product-card">
+
+                <img src="HUILE 1.webp" alt="Huile Semi-Synthétique">
+
+                <div class="product-info">
+
+                    <h3>Huile Semi-Synthétique</h3>
+
+                    <p>
+                        Protection optimale et longue durée pour tous types de véhicules.
+                    </p>
+
+                    <div class="price">18 000 FCFA</div>
+
+                    <div class="product-controls">
+                        <button class="qty-btn minus-btn" data-product="1">−</button>
+                        <div class="qty-display" id="qty-1">1</div>
+                        <button class="qty-btn plus-btn" data-product="1">+</button>
+                    </div>
+
+                    <button class="cart-btn" data-product="1" data-name="Huile Semi-Synthétique" data-price="18000">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Ajouter au panier
+                    </button>
+
+                </div>
+
+            </div>
+
+            <div class="product-card">
+
+                <img src="OIP.webp" alt="Lubrifiant Industriel">
+
+                <div class="product-info">
+
+                    <h3>Lubrifiant Industriel</h3>
+
+                    <p>
+                        Solution professionnelle pour machines et équipements industriels.
+                    </p>
+
+                    <div class="price">40 000 FCFA</div>
+
+                    <div class="product-controls">
+                        <button class="qty-btn minus-btn" data-product="2">−</button>
+                        <div class="qty-display" id="qty-2">1</div>
+                        <button class="qty-btn plus-btn" data-product="2">+</button>
+                    </div>
+
+                    <button class="cart-btn" data-product="2" data-name="Lubrifiant Industriel" data-price="40000">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        Ajouter au panier
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- A PROPOS -->
+
+    <section id="apropos">
+
+        <h2 class="section-title">À Propos</h2>
+
+        <div class="about">
+
+            <p>
+                LaFaTa GROUP SARL est un distributeur officiel spécialisé dans
+                les lubrifiants CAM2 au Cameroun. Nous proposons des produits
+                de haute qualité destinés à améliorer les performances et la
+                durée de vie des moteurs automobiles et équipements industriels.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title">Contact</h2>
+
+        <div class="contact-box">
+
+            <p><i class="fa-solid fa-envelope"></i> contact@lafatagroup.com</p>
+
+            <p><i class="fa-solid fa-phone"></i> +237 697011388</p>
+
+            <p><i class="fa-solid fa-location-dot"></i> Douala - Cameroun</p>
+
+        </div>
+
+    </section>
+
+</div>
+
+<!-- ================= PANIER MODAL ================= -->
+
+<div class="modal" id="cartModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <i class="fa-solid fa-shopping-cart"></i>
+            <span>Mon Panier</span>
+            <button class="close-btn" id="closeCart">&times;</button>
+        </div>
+
+        <div class="modal-body" id="cartBody">
+            <div class="empty-cart">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        </div>
+
+        <div class="modal-footer">
+            <div class="cart-summary">
+                <span>Sous-total:</span>
+                <span id="subtotal">0 FCFA</span>
+            </div>
+            <div class="cart-summary">
+                <span>Frais de livraison:</span>
+                <span id="shipping">0 FCFA</span>
+            </div>
+            <div class="cart-total">
+                Total: <span id="cartTotal">0 FCFA</span>
+            </div>
+            <button class="checkout-btn" id="checkoutBtn" disabled>
+                <i class="fa-solid fa-credit-card"></i> Procéder au paiement
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= PAIEMENT MODAL ================= -->
+
+<div class="payment-modal" id="paymentModal">
+
+    <div class="payment-form">
+
+        <h2><i class="fa-solid fa-lock"></i> Paiement Sécurisé</h2>
+
+        <div class="order-summary" id="orderSummary">
+            <h3>Résumé de la commande</h3>
+            <div class="summary-item">
+                <span>Sous-total:</span>
+                <strong id="summarySubtotal">0 FCFA</strong>
+            </div>
+            <div class="summary-item">
+                <span>Frais de livraison:</span>
+                <strong id="summaryShipping">0 FCFA</strong>
+            </div>
+            <div class="summary-item">
+                <span>Total:</span>
+                <strong id="summaryTotal">0 FCFA</strong>
+            </div>
+        </div>
+
+        <label style="display:block; margin-bottom:15px; font-weight:600; color:#333;">Choisir le mode de paiement:</label>
+
+        <div class="payment-methods">
+
+            <div class="payment-method active" data-method="stripe">
+                <i class="fa-brands fa-cc-stripe"></i>
+                <p>Carte</p>
+            </div>
+
+            <div class="payment-method" data-method="paypal">
+                <i class="fa-brands fa-cc-paypal"></i>
+                <p>PayPal</p>
+            </div>
+
+            <div class="payment-method" data-method="orange">
+                <i class="fa-brands fa-brands"></i>
+                <p style="color:#ff6600; font-weight:700;">Orange</p>
+            </div>
+
+            <div class="payment-method" data-method="mtn">
+                <i class="fa-brands fa-brands"></i>
+                <p style="color:#ffd700; font-weight:700;">MTN</p>
+            </div>
+
+            <div class="payment-method" data-method="bank">
+                <i class="fa-solid fa-building-columns"></i>
+                <p>Virement</p>
+            </div>
+
+        </div>
+
+        <!-- STRIPE -->
+        <div class="stripe-fields active" id="stripeFields">
+
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="cardName" placeholder="Jean Dupont">
+            </div>
+
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" id="cardEmail" placeholder="jean@example.com">
+            </div>
+
+            <div class="form-group">
+                <label>Numéro de carte</label>
+                <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+            </div>
+
+            <div class="stripe-row">
+                <div class="form-group">
+                    <label>Expiration (MM/YY)</label>
+                    <input type="text" id="cardExpiry" placeholder="12/25" maxlength="5">
+                </div>
+                <div class="form-group">
+                    <label>CVV</label>
+                    <input type="text" id="cardCVV" placeholder="123" maxlength="4">
+                </div>
+            </div>
+
+        </div>
+
+        <!-- PAYPAL -->
+        <div class="paypal-fields" id="paypalFields">
+
+            <div class="form-group">
+                <label>Email PayPal</label>
+                <input type="email" id="paypalEmail" placeholder="votre@paypal.com">
+            </div>
+
+            <div style="background:linear-gradient(135deg, #003087 0%, #0070ba 100%); padding:15px; border-radius:8px; text-align:center; color:white;">
+                <i class="fa-brands fa-paypal" style="font-size:32px; margin-bottom:10px;"></i>
+                <p>Vous serez redirigé vers PayPal pour compléter le paiement</p>
+            </div>
+
+        </div>
+
+        <!-- ORANGE MONEY -->
+        <div class="orange-fields" id="orangeFields">
+
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="orangeName" placeholder="Jean Dupont">
+            </div>
+
+            <div class="form-group">
+                <label>Numéro de téléphone Orange</label>
+                <input type="tel" id="orangePhone" placeholder="+237 6XX XXX XXX">
+            </div>
+
+            <div style="background:linear-gradient(135deg, #ff6600 0%, #ff8833 100%); padding:20px; border-radius:8px; border-left:4px solid #fff; color:white;">
+                <h3 style="margin-bottom:15px;"><i class="fa-solid fa-mobile"></i> Instructions Orange Money</h3>
+                <p><strong>1.</strong> Composez <strong style="font-size:16px;">*656#</strong> sur votre téléphone Orange</p>
+                <p><strong>2.</strong> Tapez <strong>1</strong> pour Paiement Marchands</p>
+                <p><strong>3.</strong> Entrez le code marchand: <strong id="orangeAmount">25000</strong> FCFA</p>
+                <p style="margin-top:15px; font-size:12px; opacity:0.9;">✓ Vous recevrez une confirmation par SMS</p>
+            </div>
+
+        </div>
+
+        <!-- MTN MONEY -->
+        <div class="mtn-fields" id="mtnFields">
+
+            <div class="form-group">
+                <label>Nom complet</label>
+                <input type="text" id="mtnName" placeholder="Jean Dupont">
+            </div>
+
+            <div class="form-group">
+                <label>Numéro de téléphone MTN</label>
+                <input type="tel" id="mtnPhone" placeholder="+237 6XX XXX XXX">
+            </div>
+
+            <div style="background:linear-gradient(135deg, #ffd700 0%, #ffeb3b 100%); padding:20px; border-radius:8px; border-left:4px solid #333; color:#333;">
+                <h3 style="margin-bottom:15px;"><i class="fa-solid fa-mobile"></i> Instructions MTN Money</h3>
+                <p><strong>1.</strong> Composez <strong style="font-size:16px;">*184#</strong> sur votre téléphone MTN</p>
+                <p><strong>2.</strong> Tapez <strong>5</strong> pour Paiement de Services</p>
+                <p><strong>3.</strong> Montant à payer: <strong id="mtnAmount">25000</strong> FCFA</p>
+                <p style="margin-top:15px; font-size:12px; opacity:0.8;">✓ Confirmation instantanée par SMS</p>
+            </div>
+
+        </div>
+
+        <!-- VIREMENT BANCAIRE -->
+        <div class="bank-fields" id="bankFields">
+
+            <div style="background:linear-gradient(135deg, #0066cc 0%, #003fa3 100%); padding:20px; border-radius:8px; border-left:4px solid #fff; color:white;">
+                <h3 style="margin-bottom:15px;"><i class="fa-solid fa-building-columns"></i> Détails de Virement</h3>
+                <p><strong>Banque:</strong> Banque Nationale du Cameroun</p>
+                <p><strong>Titulaire:</strong> LaFaTa GROUP SARL</p>
+                <p><strong>IBAN:</strong> CM21 1000 0000 0000 0000 0001</p>
+                <p><strong>BIC:</strong> BNCACMCM</p>
+                <p style="margin-top:15px; font-size:12px; opacity:0.9;">📌 Référence de commande: <strong id="orderRef">CMD-XXXX</strong></p>
+            </div>
+
+            <div class="form-group" style="margin-top:20px;">
+                <label>Votre email</label>
+                <input type="email" id="bankEmail" placeholder="votre@email.com">
+            </div>
+
+        </div>
+
+        <div class="form-buttons">
+            <button class="cancel-btn" id="cancelPayment"><i class="fa-solid fa-arrow-left"></i> Annuler</button>
+            <button class="pay-btn" id="confirmPayment"><i class="fa-solid fa-check"></i> Confirmer</button>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    © 2026 LaFaTa GROUP SARL - Tous droits réservés.
+
+</footer>
+
+<!-- ================= WHATSAPP ================= -->
+
+<a href="https://wa.me/237697011388" class="whatsapp" target="_blank">
+
+    <i class="fa-brands fa-whatsapp"></i>
+
+</a>
+
+<!-- ================= SCRIPT ================= -->
+
+<script>
+
+// ================= GESTION DU PANIER =================
+
+const cart = [];
+const SHIPPING_COST = 2000;
+
+// Récupérer le panier du localStorage
+function loadCart() {
+    const saved = localStorage.getItem('lafata_cart');
+    if (saved) {
+        return JSON.parse(saved);
+    }
+    return [];
+}
+
+// Sauvegarder le panier
+function saveCart() {
+    localStorage.setItem('lafata_cart', JSON.stringify(cart));
+    updateCartCount();
+    renderCart();
+}
+
+// Ajouter au panier
+document.querySelectorAll('.cart-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const productId = this.dataset.product;
+        const name = this.dataset.name;
+        const price = parseInt(this.dataset.price);
+        const qty = parseInt(document.getElementById(`qty-${productId}`).innerText);
+
+        const existing = cart.find(item => item.id === productId);
+
+        if (existing) {
+            existing.qty += qty;
+        } else {
+            cart.push({ id: productId, name, price, qty });
+        }
+
+        saveCart();
+        
+        // Afficher une notification
+        this.innerHTML = '<i class="fa-solid fa-check"></i> Ajouté!';
+        this.style.background = 'linear-gradient(45deg, #4caf50, #45a049)';
+        setTimeout(() => {
+            this.innerHTML = '<i class="fa-solid fa-cart-shopping"></i> Ajouter au panier';
+            this.style.background = 'linear-gradient(45deg,#ff1c1c,#ee0b0b)';
+        }, 1500);
+
+        document.getElementById(`qty-${productId}`).innerText = '1';
+    });
+});
+
+// Contrôles de quantité
+document.querySelectorAll('.minus-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const productId = this.dataset.product;
+        const display = document.getElementById(`qty-${productId}`);
+        let qty = parseInt(display.innerText);
+        if (qty > 1) {
+            display.innerText = qty - 1;
+        }
+    });
+});
+
+document.querySelectorAll('.plus-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const productId = this.dataset.product;
+        const display = document.getElementById(`qty-${productId}`);
+        let qty = parseInt(display.innerText);
+        display.innerText = qty + 1;
+    });
+});
+
+// Mettre à jour le compte du panier
+function updateCartCount() {
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cartCount').innerText = count;
+}
+
+// Ouvrir/Fermer le panier
+document.getElementById('cartIcon').addEventListener('click', () => {
+    document.getElementById('cartModal').classList.add('active');
+});
+
+document.getElementById('closeCart').addEventListener('click', () => {
+    document.getElementById('cartModal').classList.remove('active');
+});
+
+document.getElementById('cartModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('cartModal')) {
+        document.getElementById('cartModal').classList.remove('active');
+    }
+});
+
+// Afficher le panier
+function renderCart() {
+    const body = document.getElementById('cartBody');
+
+    if (cart.length === 0) {
+        body.innerHTML = `
+            <div class="empty-cart">
+                <i class="fa-solid fa-shopping-cart"></i>
+                <p>Votre panier est vide</p>
+            </div>
+        `;
+        document.getElementById('checkoutBtn').disabled = true;
+        document.getElementById('subtotal').innerText = '0 FCFA';
+        document.getElementById('shipping').innerText = '0 FCFA';
+        document.getElementById('cartTotal').innerText = '0 FCFA';
+        return;
+    }
+
+    body.innerHTML = cart.map((item, index) => `
+        <div class="cart-item" style="animation-delay: ${index * 0.1}s;">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>${item.price.toLocaleString()} FCFA</p>
+            </div>
+            <div class="cart-item-qty">
+                <input type="number" class="qty-input" value="${item.qty}" min="1" data-id="${item.id}">
+                <button class="remove-btn" data-id="${item.id}">Supprimer</button>
+            </div>
+        </div>
+    `).join('');
+
+    // Gérer les changements de quantité
+    document.querySelectorAll('.qty-input').forEach(input => {
+        input.addEventListener('change', function() {
+            const id = this.dataset.id;
+            const qty = parseInt(this.value);
+            const item = cart.find(i => i.id === id);
+            if (item && qty > 0) {
+                item.qty = qty;
+                saveCart();
+            }
+        });
+    });
+
+    // Supprimer du panier
+    document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const id = this.dataset.id;
+            const index = cart.findIndex(i => i.id === id);
+            if (index > -1) {
+                this.style.transform = 'scale(0)';
+                this.style.opacity = '0';
+                setTimeout(() => {
+                    cart.splice(index, 1);
+                    saveCart();
+                }, 300);
+            }
+        });
+    });
+
+    // Mettre à jour les totaux
+    updateTotals();
+}
+
+// Calculer les totaux
+function updateTotals() {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const total = subtotal + SHIPPING_COST;
+
+    document.getElementById('subtotal').innerText = subtotal.toLocaleString() + ' FCFA';
+    document.getElementById('shipping').innerText = SHIPPING_COST.toLocaleString() + ' FCFA';
+    document.getElementById('cartTotal').innerText = total.toLocaleString() + ' FCFA';
+    document.getElementById('checkoutBtn').disabled = cart.length === 0;
+}
+
+// ================= GESTION DU PAIEMENT =================
+
+// Charger le panier au démarrage
+Object.assign(cart, loadCart());
+updateCartCount();
+
+// Ouvrir le formulaire de paiement
+document.getElementById('checkoutBtn').addEventListener('click', () => {
+    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+    const total = subtotal + SHIPPING_COST;
+
+    document.getElementById('summarySubtotal').innerText = subtotal.toLocaleString() + ' FCFA';
+    document.getElementById('summaryShipping').innerText = SHIPPING_COST.toLocaleString() + ' FCFA';
+    document.getElementById('summaryTotal').innerText = total.toLocaleString() + ' FCFA';
+
+    // Mettre à jour les montants Orange et MTN
+    document.getElementById('orangeAmount').innerText = total.toLocaleString();
+    document.getElementById('mtnAmount').innerText = total.toLocaleString();
+    document.getElementById('orderRef').innerText = 'CMD-' + Date.now();
+
+    document.getElementById('cartModal').classList.remove('active');
+    document.getElementById('paymentModal').classList.add('active');
+});
+
+// Fermer le modal de paiement
+document.getElementById('cancelPayment').addEventListener('click', () => {
+    document.getElementById('paymentModal').classList.remove('active');
+});
+
+document.getElementById('paymentModal').addEventListener('click', (e) => {
+    if (e.target === document.getElementById('paymentModal')) {
+        document.getElementById('paymentModal').classList.remove('active');
+    }
+});
+
+// Sélectionner le mode de paiement
+document.querySelectorAll('.payment-method').forEach(method => {
+    method.addEventListener('click', function() {
+        document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('active'));
+        this.classList.add('active');
+
+        const selectedMethod = this.dataset.method;
+        document.querySelectorAll('.stripe-fields, .paypal-fields, .bank-fields, .orange-fields, .mtn-fields').forEach(field => field.classList.remove('active'));
+
+        if (selectedMethod === 'stripe') {
+            document.getElementById('stripeFields').classList.add('active');
+        } else if (selectedMethod === 'paypal') {
+            document.getElementById('paypalFields').classList.add('active');
+        } else if (selectedMethod === 'orange') {
+            document.getElementById('orangeFields').classList.add('active');
+        } else if (selectedMethod === 'mtn') {
+            document.getElementById('mtnFields').classList.add('active');
+        } else if (selectedMethod === 'bank') {
+            document.getElementById('bankFields').classList.add('active');
+        }
+    });
+});
+
+// Valider et confirmer le paiement
+document.getElementById('confirmPayment').addEventListener('click', function() {
+    const activeMethod = document.querySelector('.payment-method.active').dataset.method;
+    let isValid = true;
+    let paymentDetails = '';
+
+    if (activeMethod === 'stripe') {
+        const name = document.getElementById('cardName').value;
+        const email = document.getElementById('cardEmail').value;
+        const cardNumber = document.getElementById('cardNumber').value;
+        const expiry = document.getElementById('cardExpiry').value;
+        const cvv = document.getElementById('cardCVV').value;
+
+        if (!name || !email || !cardNumber || !expiry || !cvv) {
+            isValid = false;
+            alert('Veuillez remplir tous les champs de la carte');
+        } else {
+            paymentDetails = `💳 Carte: ${cardNumber.slice(-4)} | ${name}`;
+        }
+    } else if (activeMethod === 'paypal') {
+        const email = document.getElementById('paypalEmail').value;
+        if (!email) {
+            isValid = false;
+            alert('Veuillez entrer votre email PayPal');
+        } else {
+            paymentDetails = `🔵 PayPal: ${email}`;
+        }
+    } else if (activeMethod === 'orange') {
+        const name = document.getElementById('orangeName').value;
+        const phone = document.getElementById('orangePhone').value;
+        if (!name || !phone) {
+            isValid = false;
+            alert('Veuillez remplir tous les champs Orange Money');
+        } else {
+            paymentDetails = `🟠 Orange Money: ${phone} | ${name}`;
+        }
+    } else if (activeMethod === 'mtn') {
+        const name = document.getElementById('mtnName').value;
+        const phone = document.getElementById('mtnPhone').value;
+        if (!name || !phone) {
+            isValid = false;
+            alert('Veuillez remplir tous les champs MTN Money');
+        } else {
+            paymentDetails = `💛 MTN Money: ${phone} | ${name}`;
+        }
+    } else if (activeMethod === 'bank') {
+        const email = document.getElementById('bankEmail').value;
+        if (!email) {
+            isValid = false;
+            alert('Veuillez entrer votre email');
+        } else {
+            paymentDetails = `🏦 Virement Bancaire | Email: ${email}`;
+        }
+    }
+
+    if (isValid) {
+        const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const total = subtotal + SHIPPING_COST;
+        const orderNumber = 'CMD-' + Date.now();
+
+        const message = `✅ Commande confirmée!\n\n📦 Numéro: ${orderNumber}\n💰 Montant: ${total.toLocaleString()} FCFA\n🔐 Méthode: ${paymentDetails}\n\nVous recevrez un email de confirmation.\nMerci de votre confiance!`;
+        
+        alert(message);
+
+        // Réinitialiser
+        cart.length = 0;
+        saveCart();
+        document.getElementById('paymentModal').classList.remove('active');
+        
+        // Réinitialiser les formulaires
+        document.getElementById('cardName').value = '';
+        document.getElementById('cardEmail').value = '';
+        document.getElementById('cardNumber').value = '';
+        document.getElementById('cardExpiry').value = '';
+        document.getElementById('cardCVV').value = '';
+        document.getElementById('paypalEmail').value = '';
+        document.getElementById('orangeName').value = '';
+        document.getElementById('orangePhone').value = '';
+        document.getElementById('mtnName').value = '';
+        document.getElementById('mtnPhone').value = '';
+        document.getElementById('bankEmail').value = '';
+    }
+});
+
+// Formater le numéro de carte
+document.getElementById('cardNumber').addEventListener('input', function() {
+    this.value = this.value.replace(/\s/g, '').replace(/(\d{4})/g, '$1 ').trim();
+});
+
+// Formater l'expiration
+document.getElementById('cardExpiry').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1/$2');
+});
+
+</script>
+
+</body>
+</html>
